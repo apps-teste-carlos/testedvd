@@ -20,20 +20,29 @@
     <h1>Entrar</h1>
     <label>Usuário <input id="usuario" autocomplete="off" required autofocus></label>
     <label>Senha <input id="senha" type="password" autocomplete="off" required></label>
+    <p id="mensagem" role="alert" hidden>Não foi possível entrar. Tente novamente.</p>
     <button>Entrar</button>
     <small>Simulação: qualquer usuário e senha funcionam. Não use sua senha real.</small>
   </form>
 
   <h1 id="hello" hidden>Hello World</h1>
 
-  <script>
-    const login = document.getElementById('login');
-    login.addEventListener('submit', (event) => {
-      event.preventDefault();
-      login.reset();
-      login.hidden = true;
-      document.getElementById('hello').hidden = false;
-    });
-  </script>
+<script>
+  const login = document.getElementById('login');
+  const mensagem = document.getElementById('mensagem');
+
+  login.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    // MOCK: o usuário "erro" simula uma falha de login. Não protege nada.
+    const falhou = document.getElementById('usuario').value.trim() === 'erro';
+    login.reset();
+    mensagem.hidden = !falhou;
+    if (falhou) return;
+
+    login.hidden = true;
+    document.getElementById('hello').hidden = false;
+  });
+</script>
 </body>
 </html>
