@@ -1,0 +1,16 @@
+# Mantido pela equipe dev. Este arquivo só aponta para as checagens oficiais,
+# que ficam no repositório regras-central.
+name: checagens
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  checagens:
+    permissions:
+      contents: read
+    uses: apps-teste-carlos/regras-central/.github/workflows/checagens.yml@main

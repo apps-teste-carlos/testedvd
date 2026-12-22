@@ -1,0 +1,14 @@
+# Senhas e configurações locais: nunca vão para o GitHub
+.env
+.env.*
+!.env.example
+
+# Bibliotecas e arquivos gerados
+node_modules/
+dist/
+build/
+.next/
+.venv/
+venv/
+__pycache__/
+*.log
