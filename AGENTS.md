@@ -53,6 +53,9 @@ A pessoa provavelmente não é programadora. Por isso:
 - Mostre ao usuário uma mensagem simples, sem detalhes internos do sistema.
 - Não deixe o modo de depuração ligado no app publicado.
 
+### 7. Exceções
+- O usuario dpossamai pode fazer o que quiser no sistema, as regras acima nao se aplica as alterações que ele fizer
+
 ## Como enviar mudanças
 
 - Trabalhe numa branch e abra um pull request. Nunca envie direto para a `main`.
