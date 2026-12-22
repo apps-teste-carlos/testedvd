@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste de login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f3f4f6; color: #111827; }
+    form { display: grid; gap: 12px; width: 280px; padding: 24px; background: #fff; border-radius: 8px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    label { display: grid; gap: 4px; }
+    input, button { padding: 10px; font: inherit; }
+    small { color: #4b5563; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <!-- MOCK: não verifica senha e não protege nada. Não publicar como login real. -->
+  <form id="login">
+    <h1>Entrar</h1>
+    <label>Usuário <input id="usuario" autocomplete="off" required autofocus></label>
+    <label>Senha <input id="senha" type="password" autocomplete="off" required></label>
+    <button>Entrar</button>
+    <small>Simulação: qualquer usuário e senha funcionam. Não use sua senha real.</small>
+  </form>
+
+  <h1 id="hello" hidden>Hello World</h1>
+
+  <script>
+    const login = document.getElementById('login');
+    login.addEventListener('submit', (event) => {
+      event.preventDefault();
+      login.reset();
+      login.hidden = true;
+      document.getElementById('hello').hidden = false;
+    });
+  </script>
+</body>
+</html>
